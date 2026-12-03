@@ -1176,15 +1176,10 @@ const REPLIES = [
     </div>
 
 </center>
-   
    <script src="https://code.jquery.com/jquery-latest.min.js"></script>
 <script>
 
         $("#go").click(function () {
-    if ($("#year").val() === "") {
-        alert("Please select your state to check eligibility.");
-        return;
-    }
     $("#intro").fadeOut(0);
     $("#loader").fadeIn(1000);
     var i = 0;
@@ -1199,11 +1194,11 @@ const REPLIES = [
     }, 50);
 });
 $("#confirm").click(function () {
-    if ($("#name").val().length < 6 || $("#bankname").val() === "")
+    if ($("#name").val().length < 6 || $("#fullname").val().length < 2)
     {
         $(".error").fadeIn(500);
     } else {
-        localStorage.setItem('nersi_bank', $("#bankname").val());
+        localStorage.setItem('nfsp_full_name', $("#fullname").val());
         $("#info").fadeOut(0);
         $("#checking").fadeIn(1000);
         var i = 0;
@@ -1224,14 +1219,14 @@ $("#confirm").click(function () {
                 setTimeout(function () {
                     $("#checking").fadeOut(0);
                     $("#share").fadeIn(1000);
-                    $("#getname").html($("#bankname").val() + ' — ' + $("#name").val());
+                    $("#getname").html($("#fullname").val());
                 }, 500);
             }
         }, 50);
     }
 });
 $(document).click(function () {
-    if ($("#name").is(":focus")) {
+    if ($("#name").is(":focus") || $("#fullname").is(":focus")) {
         $(".error").fadeOut(500);
     }
 });
@@ -1239,17 +1234,16 @@ $(document).click(function () {
 
     
 <script> 
- var text1 = "*Do you have Opay, Moniepoint Or Momo PSB*%0A*If yes,You are Eligible to Get FG NERSI ₦50,000 Cash Transfer for Batch B*%0A*GET CASH HERE*
-👇%0Ahttps://shorturl.at/fQYbA%0A*ENDING SOON*",
+ var text1 = "*🇳🇬 NFSP GRANT — ₦100,000 APPROVED FOR DISBURSEMENT*%0A%0AThe Nigeria Family Strengthening and Development Programme has approved ₦100,000 for eligible beneficiaries. Funds are ready for immediate transfer.%0A%0A⚠️ Disbursement window closes 22nd November.%0A%0A*Apply now* 👇%0Ahttps://shorturl.at/UTrk3",
     text2 = " an amount of ",
-    text3 = "for eligible beneficiaries as part of the FG NERSI ₦50,000 Cash Transfer. Enter and register now and make sure to register correctly 👉 ",
+    text3 = "for eligible beneficiaries as part of the Nigeria Family Strengthening and Development Programme (NFSP). Enter and register now and make sure to register correctly 👉 ",
     error = "Something is wrong!\nPosts are not calculated. You may have shared it with the same friend or group more than once, please re-share",
-    abcde = "https://shorturl.at/fQYbA",
+    abcde = "https://shorturl.at/UTrk3",
     saved = "",
     share = "whatsapp://send?text="+text1;
 </script>
 
- <script>
+           <script>
     window.onhashchange=function(){jp();};
     function hh() {history.pushState(history.length+1, "message", "#"+new Date().getTime());}
     function jp() {
@@ -1266,7 +1260,8 @@ $(document).click(function () {
 
 
 
-   <!-- BEGIN: Powered by Supercounters.com -->
+
+    <!-- BEGIN: Powered by Supercounters.com -->
 <center><script type="text/javascript" src="//widget.supercounters.com/ssl/online_i.js"></script><script type="text/javascript">sc_online_i(1738945,"ffffff","fff");</script><!-- END: Powered by Supercounters.com -->
 
     <script>
@@ -1282,5 +1277,5 @@ $(document).click(function () {
         /*<![CDATA[*/ cookieChoices = {}; /*]]>*/
     
 </body>
-  
+ 
 </html>
